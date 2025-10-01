@@ -13,7 +13,7 @@ namespace App.Database.Schema.Dbo.Configurations
     {
         public void Configure(EntityTypeBuilder<Shipment> entity)
         {
-            entity.Property(e => e.Status).HasDefaultValueSql("('Preparing')");
+            entity.Property(e => e.Status).HasDefaultValueSql("(N'Preparing')");
 
             entity.HasOne(d => d.Order)
                 .WithMany(p => p.Shipment)

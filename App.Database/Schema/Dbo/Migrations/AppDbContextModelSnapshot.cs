@@ -227,7 +227,7 @@ namespace App.Database.Schema.Dbo.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValueSql("('Pending')");
+                        .HasDefaultValueSql("(N'Pending')");
 
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18, 2)");
@@ -354,7 +354,7 @@ namespace App.Database.Schema.Dbo.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValueSql("('Preparing')");
+                        .HasDefaultValueSql("(N'Preparing')");
 
                     b.Property<string>("TrackingNumber")
                         .HasMaxLength(100)

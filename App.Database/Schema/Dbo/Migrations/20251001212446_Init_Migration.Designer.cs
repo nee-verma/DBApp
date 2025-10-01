@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.Database.Schema.Dbo.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20251001161149_Init_Migration")]
+    [Migration("20251001212446_Init_Migration")]
     partial class Init_Migration
     {
         /// <inheritdoc />
@@ -230,7 +230,7 @@ namespace App.Database.Schema.Dbo.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValueSql("('Pending')");
+                        .HasDefaultValueSql("(N'Pending')");
 
                     b.Property<decimal>("TotalAmount")
                         .HasColumnType("decimal(18, 2)");
@@ -357,7 +357,7 @@ namespace App.Database.Schema.Dbo.Migrations
                         .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
-                        .HasDefaultValueSql("('Preparing')");
+                        .HasDefaultValueSql("(N'Preparing')");
 
                     b.Property<string>("TrackingNumber")
                         .HasMaxLength(100)

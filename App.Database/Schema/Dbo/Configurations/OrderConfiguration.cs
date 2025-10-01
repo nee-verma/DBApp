@@ -15,7 +15,7 @@ namespace App.Database.Schema.Dbo.Configurations
         {
             entity.Property(e => e.OrderDate).HasDefaultValueSql("(getdate())");
 
-            entity.Property(e => e.Status).HasDefaultValueSql("('Pending')");
+            entity.Property(e => e.Status).HasDefaultValueSql("(N'Pending')");
 
             entity.HasOne(d => d.BillingAddress)
                 .WithMany(p => p.OrderBillingAddress)

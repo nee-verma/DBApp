@@ -32,14 +32,14 @@ namespace App.Database.Schema.Dbo
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new Configurations.CustomerConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.CustomerAddressConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.CustomerContactConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.InvoiceConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.OrderConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.OrderItemConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.ProductConfiguration());
-            modelBuilder.ApplyConfiguration(new Configurations.ShipmentConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.CustomerConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.CustomerAddressConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.CustomerContactConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.InvoiceConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.OrderConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.OrderItemConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.ProductConfiguration());
+        modelBuilder.ApplyConfiguration(new Configurations.ShipmentConfiguration());
 
             OnModelCreatingPartial(modelBuilder);
         }
