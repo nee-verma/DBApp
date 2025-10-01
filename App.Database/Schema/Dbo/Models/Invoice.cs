@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace App.Database.Schema.Dbo.Models
 {
-    [Index("OrderId", Name = "UQ__Invoices", IsUnique = true)]
+    [Index("OrderId", Name = "UQ__Invoice", IsUnique = true)]
     public partial class Invoice
     {
         [Key]

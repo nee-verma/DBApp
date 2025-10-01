@@ -19,7 +19,7 @@ namespace App.Database.Schema.Dbo.Configurations
                 .WithOne(p => p.Invoice)
                 .HasForeignKey<Invoice>(d => d.OrderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Invoices__Order");
+                .HasConstraintName("FK_Invoice_Order");
 
             OnConfigurePartial(entity);
         }

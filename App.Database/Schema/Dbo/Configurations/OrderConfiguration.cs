@@ -21,19 +21,19 @@ namespace App.Database.Schema.Dbo.Configurations
                 .WithMany(p => p.OrderBillingAddress)
                 .HasForeignKey(d => d.BillingAddressId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Order_CustomerBillingAddress");
+                .HasConstraintName("FK_Order_CustomerAddress_Billing");
 
             entity.HasOne(d => d.Customer)
                 .WithMany(p => p.Order)
                 .HasForeignKey(d => d.CustomerId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Orders__Customer");
+                .HasConstraintName("FK_Order_Customer");
 
             entity.HasOne(d => d.ShippingAddress)
                 .WithMany(p => p.OrderShippingAddress)
                 .HasForeignKey(d => d.ShippingAddressId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Order_CustomerShippingAddress");
+                .HasConstraintName("FK_Order_CustomerAddress_Shipping");
 
             OnConfigurePartial(entity);
         }

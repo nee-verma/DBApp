@@ -1,47 +1,6 @@
 ﻿USE [StoreModel]
 GO
-/****** Object:  Table [dbo].[Category]    Script Date: 01/10/2025 16:07:44 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Category](
-	[Id] [int] IDENTITY(1,1) NOT NULL,
-	[CategoryName] [nvarchar](100) NOT NULL,
-	[Description] [nvarchar](500) NULL,
- CONSTRAINT [PK_Category] PRIMARY KEY CLUSTERED 
-(
-	[Id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[Customer]    Script Date: 01/10/2025 16:07:44 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Customer](
-	[Id] [int] IDENTITY(1,1) NOT NULL,
-	[FirstName] [nvarchar](100) NOT NULL,
-	[LastName] [nvarchar](100) NOT NULL,
-	[Email] [nvarchar](200) NOT NULL,
-	[MembershipId] [nvarchar](50) NOT NULL,
-	[CreatedAt] [datetime] NOT NULL,
- CONSTRAINT [PK_Customers] PRIMARY KEY CLUSTERED 
-(
-	[Id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
- CONSTRAINT [UQ__Customer__1] UNIQUE NONCLUSTERED 
-(
-	[MembershipId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
- CONSTRAINT [UQ__Customer__2] UNIQUE NONCLUSTERED 
-(
-	[Email] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[CustomerAddress]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[CustomerAddress]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -62,7 +21,7 @@ CREATE TABLE [dbo].[CustomerAddress](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[CustomerContact]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[CustomerContact]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -78,7 +37,79 @@ CREATE TABLE [dbo].[CustomerContact](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Invoice]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[Customer]    Script Date: 01/10/2025 17:02:53 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Customer](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[FirstName] [nvarchar](100) NOT NULL,
+	[LastName] [nvarchar](100) NOT NULL,
+	[Email] [nvarchar](200) NOT NULL,
+	[MembershipId] [nvarchar](50) NOT NULL,
+	[CreatedAt] [datetime] NOT NULL,
+ CONSTRAINT [PK_Customer] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Customer__1] UNIQUE NONCLUSTERED 
+(
+	[MembershipId] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+ CONSTRAINT [UQ__Customer__2] UNIQUE NONCLUSTERED 
+(
+	[Email] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  View [dbo].[vCustomerDetail]    Script Date: 01/10/2025 17:02:53 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [dbo].[vCustomerDetail]
+AS
+
+SELECT 
+	[C].[Id] AS CustomerId,
+	[C].[FirstName],
+	[C].[LastName],
+	[C].[Email],
+	[C].[MembershipId],
+	[A].[Id] AS AddressId,
+	[A].[AddressType],
+	[A].[AddressLine1],
+	[A].[AddressLine2],
+	[A].[City],
+	[A].[State],
+	[A].[PostalCode],
+	[A].[Country],
+	[CT].[Id] AS ContactId,
+	[CT].[ContactType],
+	[CT].[ContactValue]
+FROM [dbo].[Customer] AS [C]
+LEFT JOIN [dbo].[CustomerAddress] AS [A] ON [C].[Id] = [A].[CustomerId]
+LEFT JOIN [dbo].[CustomerContact] AS [CT] ON [C].[Id] = [CT].[CustomerId];
+
+
+GO
+/****** Object:  Table [dbo].[Category]    Script Date: 01/10/2025 17:02:53 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Category](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[CategoryName] [nvarchar](100) NOT NULL,
+	[Description] [nvarchar](500) NULL,
+ CONSTRAINT [PK_Category] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Invoice]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -89,17 +120,17 @@ CREATE TABLE [dbo].[Invoice](
 	[InvoiceDate] [datetime] NOT NULL,
 	[BillingAddress] [nvarchar](300) NOT NULL,
 	[TotalAmount] [decimal](18, 2) NOT NULL,
- CONSTRAINT [PK_Invoices] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_Invoice] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
- CONSTRAINT [UQ__Invoices] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ__Invoice] UNIQUE NONCLUSTERED 
 (
 	[OrderId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Order]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[Order]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -112,13 +143,13 @@ CREATE TABLE [dbo].[Order](
 	[OrderDate] [datetime] NOT NULL,
 	[Status] [nvarchar](50) NOT NULL,
 	[TotalAmount] [decimal](18, 2) NOT NULL,
- CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_Order] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[OrderItem]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[OrderItem]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -130,13 +161,13 @@ CREATE TABLE [dbo].[OrderItem](
 	[Quantity] [int] NOT NULL,
 	[UnitPrice] [decimal](18, 2) NOT NULL,
 	[LineTotal]  AS ([Quantity]*[UnitPrice]) PERSISTED,
- CONSTRAINT [PK_OrderItems] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_OrderItem] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Product]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[Product]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -150,7 +181,7 @@ CREATE TABLE [dbo].[Product](
 	[Price] [decimal](18, 2) NOT NULL,
 	[QuantityInStock] [int] NOT NULL,
 	[CreatedAt] [datetime] NOT NULL,
- CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_Product] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
@@ -160,7 +191,7 @@ CREATE TABLE [dbo].[Product](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Shipment]    Script Date: 01/10/2025 16:07:44 ******/
+/****** Object:  Table [dbo].[Shipment]    Script Date: 01/10/2025 17:02:53 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -174,7 +205,7 @@ CREATE TABLE [dbo].[Shipment](
 	[EstimatedDeliveryDate] [datetime] NULL,
 	[DeliveryDate] [datetime] NULL,
 	[Status] [nvarchar](50) NOT NULL,
- CONSTRAINT [PK_Shipments] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_Shipment] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
@@ -210,25 +241,25 @@ REFERENCES [dbo].[Customer] ([Id])
 GO
 ALTER TABLE [dbo].[CustomerContact] CHECK CONSTRAINT [FK_CustomerContact_Customer]
 GO
-ALTER TABLE [dbo].[Invoice]  WITH CHECK ADD  CONSTRAINT [FK__Invoices__Order] FOREIGN KEY([OrderId])
+ALTER TABLE [dbo].[Invoice]  WITH CHECK ADD  CONSTRAINT [FK_Invoice_Order] FOREIGN KEY([OrderId])
 REFERENCES [dbo].[Order] ([Id])
 GO
-ALTER TABLE [dbo].[Invoice] CHECK CONSTRAINT [FK__Invoices__Order]
+ALTER TABLE [dbo].[Invoice] CHECK CONSTRAINT [FK_Invoice_Order]
 GO
-ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK__Orders__Customer] FOREIGN KEY([CustomerId])
+ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK_Order_Customer] FOREIGN KEY([CustomerId])
 REFERENCES [dbo].[Customer] ([Id])
 GO
-ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK__Orders__Customer]
+ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK_Order_Customer]
 GO
-ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK_Order_CustomerBillingAddress] FOREIGN KEY([BillingAddressId])
+ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK_Order_CustomerAddress_Billing] FOREIGN KEY([BillingAddressId])
 REFERENCES [dbo].[CustomerAddress] ([Id])
 GO
-ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK_Order_CustomerBillingAddress]
+ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK_Order_CustomerAddress_Billing]
 GO
-ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK_Order_CustomerShippingAddress] FOREIGN KEY([ShippingAddressId])
+ALTER TABLE [dbo].[Order]  WITH CHECK ADD  CONSTRAINT [FK_Order_CustomerAddress_Shipping] FOREIGN KEY([ShippingAddressId])
 REFERENCES [dbo].[CustomerAddress] ([Id])
 GO
-ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK_Order_CustomerShippingAddress]
+ALTER TABLE [dbo].[Order] CHECK CONSTRAINT [FK_Order_CustomerAddress_Shipping]
 GO
 ALTER TABLE [dbo].[OrderItem]  WITH CHECK ADD  CONSTRAINT [FK_OrderItem_Order] FOREIGN KEY([OrderId])
 REFERENCES [dbo].[Order] ([Id])

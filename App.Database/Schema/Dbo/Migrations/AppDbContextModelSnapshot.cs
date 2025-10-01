@@ -194,7 +194,7 @@ namespace App.Database.Schema.Dbo.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex(new[] { "OrderId" }, "UQ__Invoices")
+                    b.HasIndex(new[] { "OrderId" }, "UQ__Invoice")
                         .IsUnique();
 
                     b.ToTable("Invoice");
@@ -399,7 +399,7 @@ namespace App.Database.Schema.Dbo.Migrations
                         .WithOne("Invoice")
                         .HasForeignKey("App.Database.Schema.Dbo.Models.Invoice", "OrderId")
                         .IsRequired()
-                        .HasConstraintName("FK__Invoices__Order");
+                        .HasConstraintName("FK_Invoice_Order");
 
                     b.Navigation("Order");
                 });
@@ -410,19 +410,19 @@ namespace App.Database.Schema.Dbo.Migrations
                         .WithMany("OrderBillingAddress")
                         .HasForeignKey("BillingAddressId")
                         .IsRequired()
-                        .HasConstraintName("FK_Order_CustomerBillingAddress");
+                        .HasConstraintName("FK_Order_CustomerAddress_Billing");
 
                     b.HasOne("App.Database.Schema.Dbo.Models.Customer", "Customer")
                         .WithMany("Order")
                         .HasForeignKey("CustomerId")
                         .IsRequired()
-                        .HasConstraintName("FK__Orders__Customer");
+                        .HasConstraintName("FK_Order_Customer");
 
                     b.HasOne("App.Database.Schema.Dbo.Models.CustomerAddress", "ShippingAddress")
                         .WithMany("OrderShippingAddress")
                         .HasForeignKey("ShippingAddressId")
                         .IsRequired()
-                        .HasConstraintName("FK_Order_CustomerShippingAddress");
+                        .HasConstraintName("FK_Order_CustomerAddress_Shipping");
 
                     b.Navigation("BillingAddress");
 

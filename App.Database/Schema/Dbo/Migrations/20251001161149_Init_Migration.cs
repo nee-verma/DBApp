@@ -128,19 +128,19 @@ namespace App.Database.Schema.Dbo.Migrations
                 {
                     table.PrimaryKey("PK_Order", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Order_CustomerBillingAddress",
+                        name: "FK_Order_Customer",
+                        column: x => x.CustomerId,
+                        principalTable: "Customer",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Order_CustomerAddress_Billing",
                         column: x => x.BillingAddressId,
                         principalTable: "CustomerAddress",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_Order_CustomerShippingAddress",
+                        name: "FK_Order_CustomerAddress_Shipping",
                         column: x => x.ShippingAddressId,
                         principalTable: "CustomerAddress",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK__Orders__Customer",
-                        column: x => x.CustomerId,
-                        principalTable: "Customer",
                         principalColumn: "Id");
                 });
 
@@ -159,7 +159,7 @@ namespace App.Database.Schema.Dbo.Migrations
                 {
                     table.PrimaryKey("PK_Invoice", x => x.Id);
                     table.ForeignKey(
-                        name: "FK__Invoices__Order",
+                        name: "FK_Invoice_Order",
                         column: x => x.OrderId,
                         principalTable: "Order",
                         principalColumn: "Id");
@@ -239,7 +239,7 @@ namespace App.Database.Schema.Dbo.Migrations
                 column: "CustomerId");
 
             migrationBuilder.CreateIndex(
-                name: "UQ__Invoices",
+                name: "UQ__Invoice",
                 table: "Invoice",
                 column: "OrderId",
                 unique: true);
