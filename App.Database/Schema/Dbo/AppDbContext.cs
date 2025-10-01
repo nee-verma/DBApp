@@ -2,36 +2,39 @@
 using App.Database.Schema.Dbo.Configurations;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using System;
 using System.Collections.Generic;
 #nullable disable
 
-namespace App.Database.Schema.Dbo
+namespace App.Database.Schema.Dbo;
+
+public partial class AppDbContext : DbContext
 {
-    public partial class AppDbContext : DbContext
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
     {
-        public AppDbContext()
-        {
-        }
+    }
 
-        public AppDbContext(DbContextOptions<AppDbContext> options)
-            : base(options)
-        {
-        }
+    public virtual DbSet<Category> Category { get; set; }
 
-        public virtual DbSet<Category> Category { get; set; }
-        public virtual DbSet<Customer> Customer { get; set; }
-        public virtual DbSet<CustomerAddress> CustomerAddress { get; set; }
-        public virtual DbSet<CustomerContact> CustomerContact { get; set; }
-        public virtual DbSet<Invoice> Invoice { get; set; }
-        public virtual DbSet<Order> Order { get; set; }
-        public virtual DbSet<OrderItem> OrderItem { get; set; }
-        public virtual DbSet<Product> Product { get; set; }
-        public virtual DbSet<Shipment> Shipment { get; set; }
+    public virtual DbSet<Customer> Customer { get; set; }
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
+    public virtual DbSet<CustomerAddress> CustomerAddress { get; set; }
+
+    public virtual DbSet<CustomerContact> CustomerContact { get; set; }
+
+    public virtual DbSet<Invoice> Invoice { get; set; }
+
+    public virtual DbSet<Order> Order { get; set; }
+
+    public virtual DbSet<OrderItem> OrderItem { get; set; }
+
+    public virtual DbSet<Product> Product { get; set; }
+
+    public virtual DbSet<Shipment> Shipment { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
         modelBuilder.ApplyConfiguration(new Configurations.CustomerConfiguration());
         modelBuilder.ApplyConfiguration(new Configurations.CustomerAddressConfiguration());
         modelBuilder.ApplyConfiguration(new Configurations.CustomerContactConfiguration());
@@ -41,9 +44,8 @@ namespace App.Database.Schema.Dbo
         modelBuilder.ApplyConfiguration(new Configurations.ProductConfiguration());
         modelBuilder.ApplyConfiguration(new Configurations.ShipmentConfiguration());
 
-            OnModelCreatingPartial(modelBuilder);
-        }
-
-        partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+        OnModelCreatingPartial(modelBuilder);
     }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }

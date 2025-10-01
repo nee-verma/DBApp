@@ -6,24 +6,27 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
-{
-    [Index("OrderId", Name = "UQ__Invoice", IsUnique = true)]
-    public partial class Invoice
-    {
-        [Key]
-        public int Id { get; set; }
-        public int OrderId { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime InvoiceDate { get; set; }
-        [Required]
-        [StringLength(300)]
-        public string BillingAddress { get; set; }
-        [Column(TypeName = "decimal(18, 2)")]
-        public decimal TotalAmount { get; set; }
+namespace App.Database.Schema.Dbo.Models;
 
-        [ForeignKey("OrderId")]
-        [InverseProperty("Invoice")]
-        public virtual Order Order { get; set; }
-    }
+[Index("OrderId", Name = "UQ__Invoice", IsUnique = true)]
+public partial class Invoice
+{
+    [Key]
+    public int Id { get; set; }
+
+    public int OrderId { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime InvoiceDate { get; set; }
+
+    [Required]
+    [StringLength(300)]
+    public string BillingAddress { get; set; }
+
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal TotalAmount { get; set; }
+
+    [ForeignKey("OrderId")]
+    [InverseProperty("Invoice")]
+    public virtual Order Order { get; set; }
 }

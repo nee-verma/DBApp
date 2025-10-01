@@ -2,7 +2,6 @@
 using App.Database.Schema.Dbo;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -15,9 +14,7 @@ namespace App.Database.Schema.Dbo.Configurations
         {
             entity.Property(e => e.InvoiceDate).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.Order)
-                .WithOne(p => p.Invoice)
-                .HasForeignKey<Invoice>(d => d.OrderId)
+            entity.HasOne(d => d.Order).WithOne(p => p.Invoice)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Invoice_Order");
 

@@ -6,41 +6,40 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
+namespace App.Database.Schema.Dbo.Models;
+
+[Index("MembershipId", Name = "UQ__Customer__1", IsUnique = true)]
+[Index("Email", Name = "UQ__Customer__2", IsUnique = true)]
+public partial class Customer
 {
-    [Index("MembershipId", Name = "UQ__Customer__1", IsUnique = true)]
-    [Index("Email", Name = "UQ__Customer__2", IsUnique = true)]
-    public partial class Customer
-    {
-        public Customer()
-        {
-            CustomerAddress = new HashSet<CustomerAddress>();
-            CustomerContact = new HashSet<CustomerContact>();
-            Order = new HashSet<Order>();
-        }
+    [Key]
+    public int Id { get; set; }
 
-        [Key]
-        public int Id { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string FirstName { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string LastName { get; set; }
-        [Required]
-        [StringLength(200)]
-        public string Email { get; set; }
-        [Required]
-        [StringLength(50)]
-        public string MembershipId { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime CreatedAt { get; set; }
+    [Required]
+    [StringLength(100)]
+    public string FirstName { get; set; }
 
-        [InverseProperty("Customer")]
-        public virtual ICollection<CustomerAddress> CustomerAddress { get; set; }
-        [InverseProperty("Customer")]
-        public virtual ICollection<CustomerContact> CustomerContact { get; set; }
-        [InverseProperty("Customer")]
-        public virtual ICollection<Order> Order { get; set; }
-    }
+    [Required]
+    [StringLength(100)]
+    public string LastName { get; set; }
+
+    [Required]
+    [StringLength(200)]
+    public string Email { get; set; }
+
+    [Required]
+    [StringLength(50)]
+    public string MembershipId { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime CreatedAt { get; set; }
+
+    [InverseProperty("Customer")]
+    public virtual ICollection<CustomerAddress> CustomerAddress { get; set; } = new List<CustomerAddress>();
+
+    [InverseProperty("Customer")]
+    public virtual ICollection<CustomerContact> CustomerContact { get; set; } = new List<CustomerContact>();
+
+    [InverseProperty("Customer")]
+    public virtual ICollection<Order> Order { get; set; } = new List<Order>();
 }

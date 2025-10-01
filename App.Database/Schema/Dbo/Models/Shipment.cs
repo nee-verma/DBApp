@@ -6,31 +6,37 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
-{
-    [Index("TrackingNumber", Name = "UQ__Shipment", IsUnique = true)]
-    public partial class Shipment
-    {
-        [Key]
-        public int Id { get; set; }
-        public int OrderId { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string Carrier { get; set; }
-        [StringLength(100)]
-        public string TrackingNumber { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime? ShippedDate { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime? EstimatedDeliveryDate { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime? DeliveryDate { get; set; }
-        [Required]
-        [StringLength(50)]
-        public string Status { get; set; }
+namespace App.Database.Schema.Dbo.Models;
 
-        [ForeignKey("OrderId")]
-        [InverseProperty("Shipment")]
-        public virtual Order Order { get; set; }
-    }
+[Index("TrackingNumber", Name = "UQ__Shipment", IsUnique = true)]
+public partial class Shipment
+{
+    [Key]
+    public int Id { get; set; }
+
+    public int OrderId { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string Carrier { get; set; }
+
+    [StringLength(100)]
+    public string TrackingNumber { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime? ShippedDate { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime? EstimatedDeliveryDate { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime? DeliveryDate { get; set; }
+
+    [Required]
+    [StringLength(50)]
+    public string Status { get; set; }
+
+    [ForeignKey("OrderId")]
+    [InverseProperty("Shipment")]
+    public virtual Order Order { get; set; }
 }

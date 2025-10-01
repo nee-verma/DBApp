@@ -2,7 +2,6 @@
 using App.Database.Schema.Dbo;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -15,15 +14,11 @@ namespace App.Database.Schema.Dbo.Configurations
         {
             entity.Property(e => e.LineTotal).HasComputedColumnSql("([Quantity]*[UnitPrice])", true);
 
-            entity.HasOne(d => d.Order)
-                .WithMany(p => p.OrderItem)
-                .HasForeignKey(d => d.OrderId)
+            entity.HasOne(d => d.Order).WithMany(p => p.OrderItem)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_OrderItem_Order");
 
-            entity.HasOne(d => d.Product)
-                .WithMany(p => p.OrderItem)
-                .HasForeignKey(d => d.ProductId)
+            entity.HasOne(d => d.Product).WithMany(p => p.OrderItem)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_OrderItem_Product");
 

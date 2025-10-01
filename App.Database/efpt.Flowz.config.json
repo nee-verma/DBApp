@@ -1,5 +1,5 @@
 ﻿{
-   "CodeGenerationMode": 2,
+   "CodeGenerationMode": 4,
    "ContextClassName": "AppDbContext",
    "ContextNamespace": null,
    "FilterSchemas": false,

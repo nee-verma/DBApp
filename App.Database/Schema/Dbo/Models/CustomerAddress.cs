@@ -6,46 +6,49 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
+namespace App.Database.Schema.Dbo.Models;
+
+public partial class CustomerAddress
 {
-    public partial class CustomerAddress
-    {
-        public CustomerAddress()
-        {
-            OrderBillingAddress = new HashSet<Order>();
-            OrderShippingAddress = new HashSet<Order>();
-        }
+    [Key]
+    public int Id { get; set; }
 
-        [Key]
-        public int Id { get; set; }
-        public int CustomerId { get; set; }
-        [Required]
-        [StringLength(50)]
-        public string AddressType { get; set; }
-        [Required]
-        [StringLength(200)]
-        public string AddressLine1 { get; set; }
-        [StringLength(200)]
-        public string AddressLine2 { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string City { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string State { get; set; }
-        [Required]
-        [StringLength(20)]
-        public string PostalCode { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string Country { get; set; }
+    public int CustomerId { get; set; }
 
-        [ForeignKey("CustomerId")]
-        [InverseProperty("CustomerAddress")]
-        public virtual Customer Customer { get; set; }
-        [InverseProperty("BillingAddress")]
-        public virtual ICollection<Order> OrderBillingAddress { get; set; }
-        [InverseProperty("ShippingAddress")]
-        public virtual ICollection<Order> OrderShippingAddress { get; set; }
-    }
+    [Required]
+    [StringLength(50)]
+    public string AddressType { get; set; }
+
+    [Required]
+    [StringLength(200)]
+    public string AddressLine1 { get; set; }
+
+    [StringLength(200)]
+    public string AddressLine2 { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string City { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string State { get; set; }
+
+    [Required]
+    [StringLength(20)]
+    public string PostalCode { get; set; }
+
+    [Required]
+    [StringLength(100)]
+    public string Country { get; set; }
+
+    [ForeignKey("CustomerId")]
+    [InverseProperty("CustomerAddress")]
+    public virtual Customer Customer { get; set; }
+
+    [InverseProperty("BillingAddress")]
+    public virtual ICollection<Order> OrderBillingAddress { get; set; } = new List<Order>();
+
+    [InverseProperty("ShippingAddress")]
+    public virtual ICollection<Order> OrderShippingAddress { get; set; } = new List<Order>();
 }

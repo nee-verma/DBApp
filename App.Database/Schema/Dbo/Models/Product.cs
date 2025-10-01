@@ -6,37 +6,39 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
+namespace App.Database.Schema.Dbo.Models;
+
+[Index("Sku", Name = "UQ__Products", IsUnique = true)]
+public partial class Product
 {
-    [Index("Sku", Name = "UQ__Products", IsUnique = true)]
-    public partial class Product
-    {
-        public Product()
-        {
-            OrderItem = new HashSet<OrderItem>();
-        }
+    [Key]
+    public int Id { get; set; }
 
-        [Key]
-        public int Id { get; set; }
-        public int CategoryId { get; set; }
-        [Required]
-        [StringLength(200)]
-        public string ProductName { get; set; }
-        [StringLength(1000)]
-        public string Description { get; set; }
-        [Column("SKU")]
-        [StringLength(50)]
-        public string Sku { get; set; }
-        [Column(TypeName = "decimal(18, 2)")]
-        public decimal Price { get; set; }
-        public int QuantityInStock { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime CreatedAt { get; set; }
+    public int CategoryId { get; set; }
 
-        [ForeignKey("CategoryId")]
-        [InverseProperty("Product")]
-        public virtual Category Category { get; set; }
-        [InverseProperty("Product")]
-        public virtual ICollection<OrderItem> OrderItem { get; set; }
-    }
+    [Required]
+    [StringLength(200)]
+    public string ProductName { get; set; }
+
+    [StringLength(1000)]
+    public string Description { get; set; }
+
+    [Column("SKU")]
+    [StringLength(50)]
+    public string Sku { get; set; }
+
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal Price { get; set; }
+
+    public int QuantityInStock { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime CreatedAt { get; set; }
+
+    [ForeignKey("CategoryId")]
+    [InverseProperty("Product")]
+    public virtual Category Category { get; set; }
+
+    [InverseProperty("Product")]
+    public virtual ICollection<OrderItem> OrderItem { get; set; } = new List<OrderItem>();
 }

@@ -6,24 +6,20 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
+namespace App.Database.Schema.Dbo.Models;
+
+public partial class Category
 {
-    public partial class Category
-    {
-        public Category()
-        {
-            Product = new HashSet<Product>();
-        }
+    [Key]
+    public int Id { get; set; }
 
-        [Key]
-        public int Id { get; set; }
-        [Required]
-        [StringLength(100)]
-        public string CategoryName { get; set; }
-        [StringLength(500)]
-        public string Description { get; set; }
+    [Required]
+    [StringLength(100)]
+    public string CategoryName { get; set; }
 
-        [InverseProperty("Category")]
-        public virtual ICollection<Product> Product { get; set; }
-    }
+    [StringLength(500)]
+    public string Description { get; set; }
+
+    [InverseProperty("Category")]
+    public virtual ICollection<Product> Product { get; set; } = new List<Product>();
 }

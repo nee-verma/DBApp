@@ -6,43 +6,47 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
+namespace App.Database.Schema.Dbo.Models;
+
+public partial class Order
 {
-    public partial class Order
-    {
-        public Order()
-        {
-            OrderItem = new HashSet<OrderItem>();
-            Shipment = new HashSet<Shipment>();
-        }
+    [Key]
+    public int Id { get; set; }
 
-        [Key]
-        public int Id { get; set; }
-        public int CustomerId { get; set; }
-        public int BillingAddressId { get; set; }
-        public int ShippingAddressId { get; set; }
-        [Column(TypeName = "datetime")]
-        public DateTime OrderDate { get; set; }
-        [Required]
-        [StringLength(50)]
-        public string Status { get; set; }
-        [Column(TypeName = "decimal(18, 2)")]
-        public decimal TotalAmount { get; set; }
+    public int CustomerId { get; set; }
 
-        [ForeignKey("BillingAddressId")]
-        [InverseProperty("OrderBillingAddress")]
-        public virtual CustomerAddress BillingAddress { get; set; }
-        [ForeignKey("CustomerId")]
-        [InverseProperty("Order")]
-        public virtual Customer Customer { get; set; }
-        [ForeignKey("ShippingAddressId")]
-        [InverseProperty("OrderShippingAddress")]
-        public virtual CustomerAddress ShippingAddress { get; set; }
-        [InverseProperty("Order")]
-        public virtual Invoice Invoice { get; set; }
-        [InverseProperty("Order")]
-        public virtual ICollection<OrderItem> OrderItem { get; set; }
-        [InverseProperty("Order")]
-        public virtual ICollection<Shipment> Shipment { get; set; }
-    }
+    public int BillingAddressId { get; set; }
+
+    public int ShippingAddressId { get; set; }
+
+    [Column(TypeName = "datetime")]
+    public DateTime OrderDate { get; set; }
+
+    [Required]
+    [StringLength(50)]
+    public string Status { get; set; }
+
+    [Column(TypeName = "decimal(18, 2)")]
+    public decimal TotalAmount { get; set; }
+
+    [ForeignKey("BillingAddressId")]
+    [InverseProperty("OrderBillingAddress")]
+    public virtual CustomerAddress BillingAddress { get; set; }
+
+    [ForeignKey("CustomerId")]
+    [InverseProperty("Order")]
+    public virtual Customer Customer { get; set; }
+
+    [InverseProperty("Order")]
+    public virtual Invoice Invoice { get; set; }
+
+    [InverseProperty("Order")]
+    public virtual ICollection<OrderItem> OrderItem { get; set; } = new List<OrderItem>();
+
+    [InverseProperty("Order")]
+    public virtual ICollection<Shipment> Shipment { get; set; } = new List<Shipment>();
+
+    [ForeignKey("ShippingAddressId")]
+    [InverseProperty("OrderShippingAddress")]
+    public virtual CustomerAddress ShippingAddress { get; set; }
 }

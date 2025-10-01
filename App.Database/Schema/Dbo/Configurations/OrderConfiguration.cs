@@ -2,7 +2,6 @@
 using App.Database.Schema.Dbo;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -14,24 +13,17 @@ namespace App.Database.Schema.Dbo.Configurations
         public void Configure(EntityTypeBuilder<Order> entity)
         {
             entity.Property(e => e.OrderDate).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Status).HasDefaultValue("Pending");
 
-            entity.Property(e => e.Status).HasDefaultValueSql("(N'Pending')");
-
-            entity.HasOne(d => d.BillingAddress)
-                .WithMany(p => p.OrderBillingAddress)
-                .HasForeignKey(d => d.BillingAddressId)
+            entity.HasOne(d => d.BillingAddress).WithMany(p => p.OrderBillingAddress)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Order_CustomerAddress_Billing");
 
-            entity.HasOne(d => d.Customer)
-                .WithMany(p => p.Order)
-                .HasForeignKey(d => d.CustomerId)
+            entity.HasOne(d => d.Customer).WithMany(p => p.Order)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Order_Customer");
 
-            entity.HasOne(d => d.ShippingAddress)
-                .WithMany(p => p.OrderShippingAddress)
-                .HasForeignKey(d => d.ShippingAddressId)
+            entity.HasOne(d => d.ShippingAddress).WithMany(p => p.OrderShippingAddress)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Order_CustomerAddress_Shipping");
 

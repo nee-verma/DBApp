@@ -6,22 +6,24 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace App.Database.Schema.Dbo.Models
-{
-    public partial class CustomerContact
-    {
-        [Key]
-        public int Id { get; set; }
-        public int CustomerId { get; set; }
-        [Required]
-        [StringLength(50)]
-        public string ContactType { get; set; }
-        [Required]
-        [StringLength(200)]
-        public string ContactValue { get; set; }
+namespace App.Database.Schema.Dbo.Models;
 
-        [ForeignKey("CustomerId")]
-        [InverseProperty("CustomerContact")]
-        public virtual Customer Customer { get; set; }
-    }
+public partial class CustomerContact
+{
+    [Key]
+    public int Id { get; set; }
+
+    public int CustomerId { get; set; }
+
+    [Required]
+    [StringLength(50)]
+    public string ContactType { get; set; }
+
+    [Required]
+    [StringLength(200)]
+    public string ContactValue { get; set; }
+
+    [ForeignKey("CustomerId")]
+    [InverseProperty("CustomerContact")]
+    public virtual Customer Customer { get; set; }
 }

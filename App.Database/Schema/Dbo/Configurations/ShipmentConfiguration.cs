@@ -2,7 +2,6 @@
 using App.Database.Schema.Dbo;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -13,11 +12,9 @@ namespace App.Database.Schema.Dbo.Configurations
     {
         public void Configure(EntityTypeBuilder<Shipment> entity)
         {
-            entity.Property(e => e.Status).HasDefaultValueSql("(N'Preparing')");
+            entity.Property(e => e.Status).HasDefaultValue("Preparing");
 
-            entity.HasOne(d => d.Order)
-                .WithMany(p => p.Shipment)
-                .HasForeignKey(d => d.OrderId)
+            entity.HasOne(d => d.Order).WithMany(p => p.Shipment)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Shipment_Order");
 

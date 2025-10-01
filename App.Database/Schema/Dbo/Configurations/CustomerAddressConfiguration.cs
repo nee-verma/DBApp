@@ -2,7 +2,6 @@
 using App.Database.Schema.Dbo;
 using App.Database.Schema.Dbo.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -13,9 +12,7 @@ namespace App.Database.Schema.Dbo.Configurations
     {
         public void Configure(EntityTypeBuilder<CustomerAddress> entity)
         {
-            entity.HasOne(d => d.Customer)
-                .WithMany(p => p.CustomerAddress)
-                .HasForeignKey(d => d.CustomerId)
+            entity.HasOne(d => d.Customer).WithMany(p => p.CustomerAddress)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CustomerAddress_Customer");
 
